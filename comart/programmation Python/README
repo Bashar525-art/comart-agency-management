@@ -1,0 +1,564 @@
+# Com'Art - Gestion d'Agence de Communication
+
+
+# Projet Python - Base de données
+# L2 MIASHS - Groupe I1
+# Ihab Saab
+# Bashar Alkaser
+# Yanisse Dailami
+# Constant Lafosse
+
+
+
+
+
+
+### Résumé des commandes à effectuer afin de lancer l'application
+
+### SQL
+
+#1 Insérer le contenue de lesTables dans votre gestionnaire de base de donnée afin d'initialiser la base de données.
+
+#2 Inserer le contenu de Insertion_données afin d'entrer les données de test.
+
+## Python
+
+```bash
+# 1. Mettre à jour pip
+py -m pip install --upgrade pip
+
+# 2. Créer l'environnement virtuel
+py -m venv venv
+
+# 3. Activer l'environnement (Windows PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# 4. Installer les dépendances
+pip install mysql-connector-python
+pip install python-dotenv
+
+# 5. Configurer la base de données (Créer le fichier .env puis exécuter les scripts SQL)
+
+# 6. Lancer l'application
+python main.py
+```
+
+## Utilisateur de test 
+
+USER = test@comart.fr
+PASSWORD = jaimePython123*
+
+
+
+## ⚙️ Configuration, Installation et Lancement
+
+Avant de lancer l'application, vous devez configurer l'environnement de développement. Voici les étapes à suivre :
+
+### 1. Mise à jour de pip
+
+```bash
+py -m pip install --upgrade pip
+```
+
+**Pourquoi ?** Cette commande met à jour le gestionnaire de packages pip vers la dernière version. pip est l'outil qui permet d'installer les bibliothèques Python nécessaires au projet. Une version récente garantit une meilleure compatibilité et corrige d'éventuels bugs de sécurité.
+
+### 2. Création d'un environnement virtuel
+
+```bash
+py -m venv venv
+```
+
+**Pourquoi ?** Un environnement virtuel crée un espace de travail isolé pour votre projet. Cela permet de :
+- **Isoler les dépendances** : Chaque projet peut avoir ses propres versions de bibliothèques sans entrer en conflit avec d'autres projets Python sur votre machine.
+- **Éviter les conflits** : Si vous avez plusieurs projets avec des versions différentes de la même bibliothèque, elles ne s'influenceront pas mutuellement.
+- **Faciliter le déploiement** : L'environnement peut être recréé facilement à partir d'un fichier `requirements.txt`.
+
+### 3. Activation de l'environnement virtuel
+
+```bash
+# Windows (PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# Windows (CMD)
+venv\Scripts\activate.bat
+
+# Linux/Mac
+source venv/bin/activate
+```
+
+**Pourquoi ?** L'activation permet d'utiliser les packages installés dans cet environnement plutôt que ceux du système global. Une fois activé, toutes les commandes `pip install` modifieront uniquement cet environnement virtuel.
+
+**Conseil** : Quand l'environnement est activé, vous voyez `(venv)` au début de votre invite de commande.
+
+### 4. Installation des dépendances
+
+```bash
+pip install mysql-connector-python
+pip install python-dotenv
+```
+
+**Pourquoi ces bibliothèques ?**
+
+| Bibliothèque | Rôle |
+|-------------|------|
+| `mysql-connector-python` | Connecteur MySQL pour Python - Permet de se connecter à la base de données MySQL et d'exécuter des requêtes SQL |
+| `python-dotenv` | Charge les variables d'environnement depuis un fichier `.env` - Permet de stocker les informations sensibles (mot de passe, identifiants) séparément du code |
+
+### 5. Configuration de la base de données
+
+#### Création du fichier `.env`
+
+Mofifier le fichier `.env EXEMPLE` en `.env` à la racine du projet :
+
+```env
+DB_HOST=localhost
+DB_LOGIN=root
+DB_PASS=votre_mot_de_passe
+DB_NAME=comart_db
+DB_PORT=3306
+```
+
+#### Initialisation de la base de données
+
+```bash
+mysql -u root -p < lesTables.sql
+mysql -u root -p < Insertion_donnee.sql
+```
+
+### 6. Lancement de l'application
+
+```bash
+python main.py
+```
+
+
+---
+
+## 📋 Description du Projet
+
+**Com'Art** est une application de gestion destinée aux agences de communication photographiques et vidéo. Elle permet de gérer :
+- Les clients et prospects
+- Les devis
+- Les contrats
+- Les prestations (prises de vue, événements, etc.)
+- Les activités (déplacement, retouche, montage, publication)
+- Les factures et paiements
+- Les collaborateurs (authentification)
+
+L'application est développée en **Python** avec une **interface graphique Tkinter** et utilise une base de données **MySQL**.
+
+---
+
+## 🏗️ Architecture du Projet
+
+Le projet suit une architecture **MVC (Model-View-Controller)** avec un pattern **DAO (Data Access Object)** pour l'accès aux données.
+
+```
+comart/
+├── main.py                    # Point d'entrée de l'application
+├── README                    # Ce fichier
+├── lesTables.sql             # Schéma de la base de données
+├── Insertion_donnee.sql      # Données de test
+├── requetes_select.sql       # Requêtes SQL utilitaires
+│
+├── app/                      # Couche Application (MVC) - Interface Graphique
+│   ├── controllers/         # Contrôleurs - Logique de contrôle des vues
+│   │   ├── app_controller.py    # Contrôleur principal - Gère la navigation entre les vues
+│   │   └── login_controller.py  # Contrôleur d'authentification - Gère la connexion utilisateur
+│   ├── views/               # Vues - Éléments graphiques Tkinter
+│   │   ├── main_window.py       # Fenêtre principale avec onglets (Dashboard, Clients, Contrats, Factures)
+│   │   ├── login_view.py      # Vue de connexion - Formulaire email/mot de passe
+│   │   ├── dashboard_view.py # Tableau de bord - Page d'accueil avec message de bienvenue
+│   │   ├── clients_devis_view.py    # Vue Clients & Devis - Liste clients + gestion devis
+│   │   ├── contrats_prestations_view.py # Vue Contrats & Prestations - Liste contrats + gestion prestations
+│   │   └── facture_view.py   # Vue Factures & Paiements - Factures + paiements + export CSV
+│   └── services/           # Services - Fonctions métier transversales
+│       └── auth_service.py  # Service authentification - Vérifie email/mot de passe
+│
+├── classes/                 # Modèles (Entités)
+│   ├── Client.py           # Client/Prospect
+│   ├── Collaborateur.py # Employé/Utilisateur
+│   ├── Contrat.py       # Contrat commercial
+│   ├── Devis.py        # Devis commercial
+│   ├── Facture.py      # Facture
+│   ├── Prestation.py   # Prestation Photo/Vidéo
+│   ├── Activite.py    # Activité (déplacement, retouche...)
+│   ├── Paiement.py    # Paiement
+│   └── enums.py       # Énumérations
+│
+└── dao/                   # Data Access Objects
+    ├── DAOSession.py    # Gestion connexion MySQL
+    ├── ClientDAO.py    # Gestion des requetes sur les client
+    ├── CollaborateurDAO.py # Gestion des requetes sur les Collaborateur
+    ├── ContratDAO.py   # Gestion des requetes sur les Contrat
+    ├── DevisDAO.py     # Gestion des requetes sur les Devis
+    ├── FactureDAO.py    # Gestion des requetes sur les Factures
+    ├── PrestationDAO.py    # Gestion des requetes sur les Prestations
+    ├── ActiviteDAO.py     # Gestion des requetes sur les activités
+    └── PaiementDAO.py     # Gestion des requetes sur les Payements de factures
+```
+
+---
+
+## 🧩 Détails des Modules
+
+### 1. Point d'Entrée (`main.py`)
+
+Lance l'application Tkinter et initialise le contrôleur principal.
+
+```python
+# Lancement
+python main.py
+```
+
+### 2. Couche `classes/` (Modèles)
+
+Chaque entité métier possède une classe avec :
+- **Attributs** : données de l'objet
+- **Getters/Setters** : accès aux propriétés
+- **Méthodes métier** : ajouter, modifier, supprimer, etc.
+
+| Classe          | Description                     | Méthodes clés                                              |
+|-----------------|---------------------------------|------------------------------------------------------------|
+| `Client`        | Prospect ou client              | `ajouterClient()`, `modifierClient()`, `supprimerClient()` |
+| `Collaborateur` | Employé utilisateur             | `ajouterCollabo()`, `modifierCollabo()`                    |
+| `Devis`         | Proposition commerciale         | `ajouterDevis()`, `accepter()`, `refuser()`                |
+| `Contrat`       | Contrat signé                   | `ajouterContrat()`, `terminer()`, `annuler()`              |
+| `Prestation`    | Événement photo/vidéo           | `ajouterPrestation()`                                      |
+| `Activité`      | Tâche (déplacement, retouche...)| `ajouterActivite()`, `demarrer()`, `terminer()`            |
+| `Facture`       | Facture client                  | `ajouterFacture()`                                         |
+| `Paiement`      | Paiement reçu                   | `ajouterPaiement()`                                        |
+
+### 3. Couche `dao/` (Accès aux Données)
+
+Pattern DAO : chaque entité a son propre DAO qui gère les opérations SQL.
+
+| DAO                | Opérations                                                                        |
+|--------------------|-----------------------------------------------------------------------------------|
+| `ClientDAO`        | `insert_client`, `update_client`, `delete_client`, `select_client`, `find_client` |
+| `ContratDAO`       | `insert_contrat`, `update_contrat`, `find_en_cours`, `get_reste_du`               |
+| `DevisDAO`         | `insert_devis`, `update_statut`, `find_by_client`                                 |
+| `FactureDAO`       | `insert_facture`, `select_factures_par_client`                                    |
+| `PrestationDAO`    | CRUD + recherches                                                                 |
+| `ActiviteDAO`      | CRUD + changement statut                                                          |
+| `PaiementDAO`      | `insert_paiement`, `find_by_facture`                                              |
+| `CollaborateurDAO` | Authentification                                                                  |
+| `DAOSession`       | Gestion pool connexion MySQL                                                      |
+
+### 4. Couche `app/` (Interface Graphique)
+
+#### Vue Principale (`main_window.py`)
+Onglets Tkinter :
+1. **Dashboard** - Welcome + Déconnexion
+2. **Clients & Devis** - Liste clients + Devis associés
+3. **Contrats & Prestations** - Gestion contrats et prestations
+4. **Factures** - Factures + Paiements + Export CSV
+
+#### Contrôleurs
+- `AppController` : Navigation entre vues
+- `LoginController` : Authentification
+
+---
+
+## 📦 Dépendances (récapitulatif)
+
+```
+mysql-connector-python
+python-dotenv
+```
+
+### Variables d'environnement (`.env`)
+
+Créer un fichier `.env` à la racine :
+
+```env
+DB_HOST=localhost
+DB_LOGIN=root
+DB_PASS=votre_mot_de_passe
+DB_NAME=comart_db
+DB_PORT=3306
+```
+
+---
+
+## 🗄️ Base de Données (MySQL)
+
+### Schéma des Tables
+
+```
+Collaborateur
+├─ idCollaborateur (PK)
+├─ nom
+├─ prenom
+├─ email (UNIQUE)
+└─ motDePasse
+
+Client
+├─ idClient (PK)
+├─ nom
+├─ prenom
+├─ raisonSociale
+├─ adressePostale
+├─ telephone
+├─ email
+└─ statutClient (prospect|client|ancien)
+
+Devis
+├─ idDevis (PK)
+├─ description
+├─ quantitePhotos
+├─ quantiteVideos
+├─ montantTotal
+├─ dateEmission
+├─ dateValidite
+├─ statutDevis (en_attente|accepte|refuse|expire)
+├─ idClient (FK → Client)
+└─ idCollaborateur (FK → Collaborateur)
+
+Contrat
+├─ idContrat (PK)
+├─ dateDebut
+├─ duree
+├─ nbPublicationsPrevues
+├─ periodicite (hebdomadaire|mensuelle|annuelle)
+├─ typeContrat (communication_reguliere|mariage|evenement_pro|autre)
+├─ montantGlobal
+├─ conditionsPaiement
+├─ statutContrat (en_cours|termine|annule)
+└─ idDevis (FK → Devis, UNIQUE)
+
+Prestation
+├─ idPrestation (PK)
+├─ datePrevue
+├─ dateEffective
+├─ lieu
+├─ typePrestation (communication_reguliere|mariage|evenement_pro|autre)
+├─ nbPhotosPrevues
+├─ nbVideosPrevues
+├─ idContrat (FK → Contrat)
+└─ idClient (FK → Client)
+
+Activite
+├─ idActivite (PK)
+├─ typeActivite (deplacement|prise_de_vue|retouche|montage|publication)
+├─ datePrevue
+├─ dureeEstimee
+├─ statutActivite (prevue|en_cours|terminee)
+├─ idPrestation (FK → Prestation)
+└─ idCollaborateur (FK → Collaborateur)
+
+Facture
+├─ idFacture (PK)
+├─ numeroFacture (UNIQUE)
+├─ dateEmission
+├─ montantTotal
+├─ etatFacture (en_attente|payee|partiellement_payee)
+└─ idContrat (FK → Contrat)
+
+Paiement
+├─ idPaiement (PK)
+├─ datePaiement
+├─ montant
+└─ idFacture (FK → Facture)
+```
+
+### Initialisation
+
+```bash
+mysql -u root -p < lesTables.sql
+mysql -u root -p < Insertion_donnee.sql
+```
+
+---
+
+## 🚀 Utilisation de l'Application
+
+### Authentification
+1. Lancement → Écran de connexion
+2. Saisir email + mot de passe collaborateur
+3. Accès au tableau de bord
+
+### Workflow Métier
+
+```
+Client → [Devis] → [Contrat] → [Prestation(s)]
+                            ↓
+                        [Facture] → [Paiement(s)]
+```
+
+### Exemple de Code
+
+```python
+from classes.Client import Client
+from classes.Devis import Devis
+from classes.enums import StatutClient, StatutDevis
+
+# Créer un client
+client = Client(
+    nom="Dupont",
+    prenom="Jean",
+    email="jean.dupont@email.fr",
+    telephone="0123456789",
+    statut=StatutClient.PROSPECT
+)
+client.ajouterClient()
+
+# Créer un devis
+devis = Devis(
+    description="Mariage - Galerie photo + vidéo",
+    quantitePhotos=200,
+    quantiteVideos=1,
+    montantTotal=1500.00,
+    dateEmission="2024-01-15",
+    dateValidite="2024-02-15",
+    idClient=client.get_idClient(),
+    idCollaborateur=1  # ID du commercial
+)
+devis.ajouterDevis()
+
+# Accepter le devis (puis créer un contrat)
+devis.accepter()
+```
+
+---
+
+## 🔧 Fonctionnalités Implémentées
+
+### Gestion Clients
+- ✅ Ajout/Modification/Suppression client
+- ✅ Recherche multicritère
+- ✅ Statut (prospect/client/ancien)
+
+### Gestion Devis
+- ✅ Création devis lié à un client
+- ✅ Acceptation/Refus/Expiration
+- ✅ Calcul automatique montant
+
+### Gestion Contrats
+- ✅ Création contrat (si devis accepté)
+- ✅ Suivi montant restant dû
+- ✅ Clôture/Annulation
+
+### Gestion Prestations
+- ✅ Planification prestation
+- ✅ Suivi client/contrat
+- ✅ Statut date effective
+
+### Gestion Activités
+- ✅ Déplacement, Prise de vue, Retouche, Montage, Publication
+- ✅ Suivi temps estimé
+- ✅ Workflow: Prévue → En cours → Terminée
+
+### Gestion Factures
+- ✅ Émission facture par contrat
+- ✅ Suivi paiements
+- ✅ Export CSV par client
+
+### Authentication
+- ✅ Connexion sécurisée
+- ✅ Session utilisateur
+
+---
+
+## 📁 Fichiers SQL
+
+| Fichier | Usage |
+|---------|-------|
+| `lesTables.sql` | Création schéma BDD |
+| `Insertion_donnee.sql` | Données de test/démarrage |
+| `requetes_select.sql` | Requêtes analytiques |
+
+---
+
+## 🎯 Structure des Énumérations (`enums.py`)
+
+```python
+StatutClient: PROSPECT, CLIENT, ANCIEN
+StatutDevis: EN_ATTENTE, ACCEPTE, REFUSE, EXPIRE
+StatutContrat: EN_COURS, TERMINE, ANNULE
+TypeContrat: COMMUNICATION_REGULIERE, MARIAGE, EVENEMENT_PRO, AUTRE
+Periodicite: HEBDOMADAIRE, MENSUELLE, ANNUELLE
+TypePrestation: COMMUNICATION_REGULIERE, MARIAGE, EVENEMENT_PRO, AUTRE
+TypeActivite: DEPLACEMENT, PRISE_DE_VUE, RETOUCHE, MONTAGE, PUBLICATION
+StatutActivite: PREVUE, EN_COURS, TERMINEE
+EtatFacture: EN_ATTENTE, PAYEE, PARTIELLEMENT_PAYEE
+```
+
+---
+
+## 🛠️ Technologies
+
+- **Langage**: Python 3
+- **GUI**: Tkinter (interface native)
+- **BDD**: MySQL
+- **ORM**: Non (requêtes SQL brutes)
+- **Pattern**: MVC + DAO
+
+---
+
+## ✅ Tests Unitaires
+
+Le projet comprend un dossier `tests/` avec des tests unitaires pour valider le bon fonctionnement de l'ensemble du projet.
+
+### Structure des tests
+
+```
+tests/
+├── __init__.py              # Package de tests
+├── test_classes.py          # Tests des classes (Client, Collaborateur, Devis, Contrat, Prestation, Activite, Facture, Paiement)
+├── test_enums.py           # Tests des énumérations (StatutClient, StatutDevis, etc.)
+├── test_dao.py            # Tests des DAO (ClientDAO, ContratDAO, etc.)
+└── test_services.py       # Tests des services et contrôleurs
+```
+
+### Lancer les tests
+
+```bash
+# Lancer tous les tests
+py -m unittest discover -s "chemin/vers/comart/tests" -v
+
+# Exemple avec le chemin absolue
+py -m unittest discover -s "c:/Users/const/Documents/ProjetPython/comart/tests" -v
+
+# Lancer un fichier spécifique
+py -m unittest "chemin/vers/comart/tests/test_classes.py" -v
+```
+
+### Résultats
+
+```
+Ran 43 tests in 0.028s
+OK
+```
+
+### Couverture des tests
+
+| Module | Tests |
+|--------|-------|
+| `classes/` | Tests de création, getters/setters, méthodes métier |
+| `enums.py` | Tests des valeurs d'énumérations |
+| `dao/` | Tests d'existence des méthodes CRUD |
+| `app/` | Tests des contrôleurs et services |
+
+---
+
+## 📝 Notes
+
+- Les classes utilisent le pattern **Singleton** pour les DAO (attribut de classe)
+- Validation des données via Enums Python
+- Gestion des transactions (commit/rollback)
+- Les dates sont au format `YYYY-MM-DD`
+- Les montants utilisent `Decimal` pour la précision
+
+---
+
+## 🔗 Dépendances Entre Entités
+
+```
+Client 1 ──── N Devis
+Devis 1 ──── 1 Contrat (après acceptation)
+Contrat 1 ──── N Prestation
+Contrat 1 ──── N Facture
+Facture 1 ──── N Paiement
+Prestation 1 ──── N Activite
+Collaborateur N ──── N Devis, Contrat, Activite

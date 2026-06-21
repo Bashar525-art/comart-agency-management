@@ -1,0 +1,7 @@
+#Informations de connection à la base de donnée
+
+DB_HOST = "localhost" # Changer le host si necessaire
+DB_LOGIN = "root" # Login
+DB_PASS = "" # Entrer le mot de passe si necessaire
+DB_NAME="comart_db" # Ceci est le bon nom de la base de donnée 
+DB_PORT = 3306   # Port de base pour mysql
